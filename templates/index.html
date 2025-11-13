@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kişisel Site</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- Roblox karakter arka plan -->
+<div class="roblox-bg">
+    <img src="{{ url_for('static', filename='imegine/nagi.png') }}" alt="Roblox Karakter">
+</div>
+
+<!-- Floating dekoratif daire ve yıldızlar -->
+<div class="floating-circle" style="width:100px;height:100px;top:20%;left:10%;animation-duration:15s;"></div>
+<div class="floating-circle" style="width:60px;height:60px;top:50%;left:80%;animation-duration:20s;"></div>
+<div class="floating-circle" style="width:80px;height:80px;top:70%;left:40%;animation-duration:18s;"></div>
+<div class="floating-star" style="top:10%;left:25%;animation-duration:12s;"></div>
+<div class="floating-star" style="top:60%;left:70%;animation-duration:15s;"></div>
+<div class="floating-star" style="top:30%;left:50%;animation-duration:10s;"></div>
+
+<!-- Müzik çalar -->
+<div id="music-player">
+    <div id="music-controls">
+        <button id="mute-btn">🔊</button>
+        <input type="range" id="volume-slider" min="0" max="100" value="50">
+    </div>
+</div>
+
+<nav>
+    <a href="#anasayfa">Ana Sayfa</a>
+    <a href="#hakkimda">Hakkımda</a>
+    <a href="#dostlar">Dostlar</a>
+</nav>
+
+<div id="anasayfa" class="section">
+    <h1 class="animated-text">Merhaba, Hoşgeldin Dostum</h1>
+</div>
+
+<div id="hakkimda" class="section">
+    <h1 class="animated-text">Hakkımda</h1>
+    <p class="about-text">
+        Merhaba, bu ilk site denemem ve en büyük başarım gibi geliyor. Burda benim hakkımda diğer hesaplarım bulunmakta. Dostlar kısmından en yakın olduğum arkadaşlarıma ulaşabilirsiniz. Tekrar siteme geldiğiniz için teşekkürler.
+    </p>
+    <div class="social-grid">
+      <a href="https://discord.gg/9nK4aFjrvJ" target="_blank" class="animated-link">Discord</a>
+      <a href="https://www.instagram.com/xsssrnx" target="_blank" class="animated-link">Instagram</a>
+      <a href="https://www.youtube.com/@Slanzer-b2" target="_blank" class="animated-link">YouTube</a>
+      <a href="https://steamcommunity.com/profiles/76561199387762353/" target="_blank" class="animated-link">Steam</a>
+      <a href="https://www.roblox.com/users/2381071956/profile" target="_blank" class="animated-link">Roblox Profil</a>
+    </div>
+</div>
+
+<div id="dostlar" class="section">
+    <h1 class="animated-text">Dostlar</h1>
+    <div class="dostlar-container">
+        <div class="dost-sutun">
+            <div class="dost-satir">
+                <a href="https://steamcommunity.com/profiles/76561198973673122" target="_blank" class="animated-link">BOB (Steam)</a>
+                <a href="https://www.roblox.com/users/1963237927/profile" target="_blank" class="animated-link">BOB (Roblox)</a>
+            </div>
+            <div class="dost-satir">
+                <a href="https://steamcommunity.com/profiles/76561199788180365" target="_blank" class="animated-link">Amo (Steam)</a>
+                <a href="https://www.roblox.com/users/2479366727/profile" target="_blank" class="animated-link">Amo (Roblox)</a>
+            </div>
+        </div>
+        <div class="dost-sutun">
+            <div class="dost-satir">
+                <a href="https://steamcommunity.com/profiles/76561199785434926" target="_blank" class="animated-link">Harry (Steam)</a>
+                <a href="https://www.roblox.com/users/4611108540/profile" target="_blank" class="animated-link">Harry (Roblox)</a>
+            </div>
+            <div class="dost-satir">
+                <a href="https://steamcommunity.com/profiles/76561199035883394" target="_blank" class="animated-link">Durmuş (Steam)</a>
+                <a href="https://www.roblox.com/users/605864456/profile" target="_blank" class="animated-link">Durmuş (Roblox)</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- YouTube IFrame API -->
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+let player;
+function onYouTubeIframeAPIReady() {
+    player = new YT.Player('yt-player', {
+        height: '0', width: '0',
+        videoId: 'Gb31AKjmKos',
+        playerVars: { autoplay: 1, loop: 1, playlist: 'Gb31AKjmKos', controls: 0, modestbranding: 1, mute: 0 },
+        events: { 'onReady': onPlayerReady }
+    });
+}
+function onPlayerReady(event) { event.target.playVideo(); }
+
+const muteBtn = document.getElementById('mute-btn');
+const volumeSlider = document.getElementById('volume-slider');
+
+muteBtn.addEventListener('click', () => {
+    if(player.isMuted()) { player.unMute(); muteBtn.textContent='🔊'; }
+    else { player.mute(); muteBtn.textContent='🔇'; }
+});
+volumeSlider.addEventListener('input', (e) => { player.setVolume(e.target.value); });
+</script>
+<div id="yt-player"></div>
+
+</body>
+</html>
